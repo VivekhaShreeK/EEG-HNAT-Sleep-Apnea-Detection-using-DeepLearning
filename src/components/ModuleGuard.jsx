@@ -2,10 +2,10 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAnalysis } from '../context/AnalysisContext';
 
-export default function ModuleGuard({ targetModule, isResultPage = false, children }) {
+export default function ModuleGuard({ targetModule, isResultPage = false, isResearchRoute = false, children }) {
   const { isModuleUnlocked, completedModules, getEarliestIncompleteModule } = useAnalysis();
 
-  if (isResultPage) {
+  if (isResultPage || isResearchRoute) {
     return children;
   }
 

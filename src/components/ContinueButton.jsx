@@ -47,7 +47,7 @@ export default function ContinueButton({ onNavigateToModule2 }) {
                 Dataset collection completed successfully.
               </p>
               <p className="text-slate-400 leading-relaxed">
-                2000 EEG records are ready for preprocessing (bandpass filtering, artifact removal, and signal resampling).
+                100 EEG records are ready for preprocessing (bandpass filtering, artifact removal, and signal resampling).
               </p>
             </div>
 

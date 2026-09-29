@@ -43,7 +43,7 @@ export default function DatasetOverview() {
             </svg>
             <div className="absolute flex flex-col items-center text-center">
               <span className="text-2xl font-heading font-extrabold text-white tracking-tight">
-                2000 / 2000
+                100 / 100
               </span>
               <span className="text-[10px] font-mono text-cyan-400 font-semibold uppercase">
                 Records
@@ -65,12 +65,12 @@ export default function DatasetOverview() {
         <div className="space-y-2 text-xs">
           <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
             <span className="text-slate-400 font-medium">Total Records</span>
-            <span className="font-mono font-bold text-white">2000</span>
+            <span className="font-mono font-bold text-white">100</span>
           </div>
 
           <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
             <span className="text-slate-400 font-medium">Training Records</span>
-            <span className="font-mono font-bold text-cyan-400">2000</span>
+            <span className="font-mono font-bold text-cyan-400">100</span>
           </div>
 
           <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">

@@ -1,69 +1,71 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, ShieldAlert, Cpu, BookOpen } from 'lucide-react';
+import { Activity, ShieldAlert, Cpu } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#040814] border-t border-slate-800/80 text-slate-400 text-sm py-12">
+    <footer className="bg-white dark:bg-[#070d1e] border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 text-sm py-12 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           
           {/* Brand Col */}
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center space-x-2.5">
-              <div className="w-7 h-7 rounded bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <div className="w-7 h-7 rounded bg-[#1e3a8a] dark:bg-blue-600 flex items-center justify-center text-white">
                 <Activity className="w-4 h-4" />
               </div>
-              <span className="font-bold text-slate-200 text-base">EEG-HNAT Framework</span>
+              <span className="font-extrabold text-[#0f172a] dark:text-white text-base">EEG-HNAT Framework</span>
             </div>
-            <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
-              An intelligent hybrid framework for Sleep Apnea detection using CNN, BiLSTM, and Neural Attention mechanism applied to single-channel EEG signals.
+            <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed max-w-sm">
+              An intelligent hybrid framework for Sleep Apnea detection using CNN, BiLSTM, and Neural Attention applied to single-channel EEG signals.
             </p>
-            <div className="flex items-center space-x-2 text-[11px] text-slate-500">
-              <ShieldAlert className="w-3.5 h-3.5 text-amber-500/80 shrink-0" />
-              <span>Research Prototype. Not certified for direct clinical diagnosis.</span>
+            <div className="flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span>Research Prototype. Designed for automated Sleep Apnea screening.</span>
             </div>
           </div>
 
           {/* Quick Links */}
           <div className="md:col-span-3 space-y-2">
-            <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider">Navigation</h4>
-            <ul className="space-y-1.5 text-xs">
+            <h4 className="text-xs font-bold text-[#0f172a] dark:text-white uppercase tracking-wider">Navigation</h4>
+            <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
               <li>
-                <Link to="/" className="hover:text-cyan-400 transition-colors">Home</Link>
+                <Link to="/" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Home Overview</Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-cyan-400 transition-colors">About EEG-HNAT</Link>
+                <Link to="/about" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">About EEG-HNAT</Link>
               </li>
               <li>
-                <Link to="/signin" className="hover:text-cyan-400 transition-colors">Sign In</Link>
+                <Link to="/detect" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">EEG Analysis / Upload</Link>
               </li>
               <li>
-                <Link to="/signup" className="hover:text-cyan-400 transition-colors">Create Account</Link>
+                <Link to="/signin" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Sign In</Link>
               </li>
             </ul>
           </div>
 
-          {/* Pipeline Stages */}
+          {/* Research / Developer Views */}
           <div className="md:col-span-4 space-y-2">
-            <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider">Framework Architecture</h4>
-            <div className="grid grid-cols-2 gap-1 text-[11px] text-slate-400">
-              <span>1. Dataset Collection</span>
-              <span>5. CNN Extraction</span>
-              <span>2. Signal Preprocessing</span>
-              <span>6. BiLSTM + Attention</span>
-              <span>3. HNAT Enhancement</span>
-              <span>7. Classification</span>
-              <span>4. VMD Decomposition</span>
-              <span className="text-cyan-400">Final Detection</span>
+            <h4 className="text-xs font-bold text-[#0f172a] dark:text-white uppercase tracking-wider flex items-center space-x-1.5">
+              <Cpu className="w-3.5 h-3.5 text-[#1e3a8a] dark:text-cyan-400" />
+              <span>Research Developer View (Modules 1–7)</span>
+            </h4>
+            <div className="grid grid-cols-1 gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <Link to="/research/module-1" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Module 1: Dataset Collection</Link>
+              <Link to="/research/module-2" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Module 2: EEG Preprocessing</Link>
+              <Link to="/research/module-3" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Module 3: EEG-HNAT Signal Enhancement</Link>
+              <Link to="/research/module-4" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Module 4: VMD Decomposition</Link>
+              <Link to="/research/module-5" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Module 5: CNN Feature Extraction</Link>
+              <Link to="/research/module-6" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Module 6: BiLSTM + Neural Attention</Link>
+              <Link to="/research/module-7" className="hover:text-[#1e3a8a] dark:hover:text-cyan-400 transition-colors">Module 7: Classification Evaluation</Link>
             </div>
           </div>
 
         </div>
 
-        <div className="pt-6 border-t border-slate-800/60 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500">
+        <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <p>© {new Date().getFullYear()} EEG-HNAT Research Prototype. All rights reserved.</p>
-          <p>Model Architecture: CNN + BiLSTM + Neural Attention | 2000 Training Records</p>
+          <p>Model Architecture: CNN + BiLSTM + Neural Attention</p>
         </div>
       </div>
     </footer>

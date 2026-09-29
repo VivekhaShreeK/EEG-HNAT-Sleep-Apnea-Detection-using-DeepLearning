@@ -5,7 +5,7 @@ export default function SummaryCards() {
   const cards = [
     {
       title: "Total EEG Records",
-      value: "2000",
+      value: "100",
       subtext: "Records used for model training",
       icon: Database,
       accentColor: "from-blue-600/20 to-cyan-500/20 border-cyan-500/30 text-cyan-400",

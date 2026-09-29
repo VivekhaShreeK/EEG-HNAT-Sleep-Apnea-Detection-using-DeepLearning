@@ -5,7 +5,7 @@ export default function PipelineStatusTimeline() {
   const steps = [
     { title: "EEG Records Collected", status: "Completed" },
     { title: "Dataset Organized", status: "Completed" },
-    { title: "2000 Records Selected", status: "Completed" },
+    { title: "100 Records Selected", status: "Completed" },
     { title: "Training Dataset Ready", status: "Completed" },
     { title: "Proceed to EEG Preprocessing", status: "Next Stage" }
   ];

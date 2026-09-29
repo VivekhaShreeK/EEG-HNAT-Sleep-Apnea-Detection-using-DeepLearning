@@ -74,7 +74,7 @@ export default function ClassificationEvaluation() {
   const isApnea = finalPrediction.toLowerCase().includes('apnea') && !finalPrediction.toLowerCase().includes('non');
 
   return (
-    <div className="min-h-screen bg-[#050914] text-slate-100 font-sans pb-12">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#050914] text-slate-900 dark:text-slate-100 font-sans pb-12 transition-colors duration-200">
       <Header activeModule={7} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -194,7 +194,7 @@ export default function ClassificationEvaluation() {
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
                   <strong className="text-purple-400 block mb-0.5">2. VMD Mode Decomposition</strong>
-                  Signal is split into 4 IMFs; low-frequency Delta/Theta IMFs capture respiratory-related cortical slowdowns and arousal spikes.
+                  Signal is split into 4 IMFs; low-frequency Delta/Theta IMFs capture respiratory-related cortical slowdowns and sleep apnea transients.
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
                   <strong className="text-teal-400 block mb-0.5">3. 1D CNN & BiLSTM Temporal Mapping</strong>

@@ -1,7 +1,7 @@
 // EEG-HNAT Sleep Apnea Detection Framework - Module 1 Trained Records Dataset
-// EXACT 2000 TRAINED RECORDS USED FOR MODEL TRAINING
+// EXACT 100 TRAINED RECORDS USED FOR MODEL TRAINING
 
-export const trainedRecords = Array.from({ length: 2000 }).map((_, index) => {
+export const trainedRecords = Array.from({ length: 100 }).map((_, index) => {
   const padNum = String(index + 1).padStart(4, '0');
   const recordId = `tr03-${padNum}`;
   const path = `training/${recordId}/${recordId}`;
@@ -27,7 +27,7 @@ export const PIPELINE_MODULES = [
     id: 1,
     code: "MODULE 1",
     title: "EEG Dataset Collection",
-    subtitle: "Collection & Organization of 2000 Training Records",
+    subtitle: "Collection & Organization of 100 Training Records",
     status: "COMPLETED",
     badgeColor: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
     active: true

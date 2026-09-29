@@ -28,11 +28,11 @@ export default function RecordSelector({ selectedRecord, onSelectRecord }) {
               Select EEG Record
             </h3>
             <span className="text-xs font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800 font-semibold">
-              2000 training records available
+              100 training records available
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Choose an EEG recording from the 2000 trained records for preprocessing & epoching.
+            Choose an EEG recording from the 100 trained records for preprocessing & epoching.
           </p>
         </div>
 

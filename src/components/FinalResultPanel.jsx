@@ -3,7 +3,7 @@ import { ShieldCheck, Award, Sparkles, CheckCircle2, ArrowRight } from 'lucide-r
 
 export default function FinalResultPanel() {
   const steps = [
-    { title: "Raw EEG", desc: "2000 Training Records" },
+    { title: "Raw EEG", desc: "100 Training Records" },
     { title: "Preprocessing", desc: "Bandpass + Epoching" },
     { title: "EEG-HNAT", desc: "Wavelet Noise Removal" },
     { title: "VMD", desc: "K=4 Intrinsic Modes" },

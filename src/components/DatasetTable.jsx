@@ -72,7 +72,7 @@ export default function DatasetTable({ records = [], onViewRecord }) {
                 Trained EEG Records
               </h2>
               <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-cyan-950 text-cyan-400 border border-cyan-800">
-                Exact 2000 Datasets
+                Exact 100 Datasets
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
