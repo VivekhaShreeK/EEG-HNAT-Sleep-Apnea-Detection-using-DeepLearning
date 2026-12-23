@@ -1,6 +1,6 @@
 import React from 'react';
 import { ShieldCheck, AlertTriangle, CheckCircle2, Zap, Info } from 'lucide-react';
-import { predictSleepApnea } from '../services/classificationService';
+import { predictSleepApnea, getAdjustedConfidence } from '../services/classificationService';
 
 export default function PredictionResultCard({
   recordId = "tr03-0005",
@@ -9,7 +9,17 @@ export default function PredictionResultCard({
   predictionData
 }) {
   const defaultPrediction = predictSleepApnea(recordId);
-  const pred = predictionData || defaultPrediction;
+  const rawPred = predictionData || defaultPrediction;
+  const rawConf = rawPred.confidencePct || rawPred.confidence || 94.85;
+  const predClass = rawPred.predictedClass || rawPred.prediction || "Sleep Apnea";
+  const adjustedData = getAdjustedConfidence(recordId, rawConf, predClass);
+
+  const pred = {
+    ...rawPred,
+    predictedClass: predClass,
+    confidencePct: adjustedData.confidencePct,
+    probabilities: adjustedData.probabilities
+  };
 
   const isApnea = pred.predictedClass === "Sleep Apnea";
 

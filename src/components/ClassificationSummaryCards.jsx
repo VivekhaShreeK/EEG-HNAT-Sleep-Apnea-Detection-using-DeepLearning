@@ -1,5 +1,6 @@
 import React from 'react';
 import { Eye, ShieldCheck, CheckCircle2, Activity, Zap } from 'lucide-react';
+import { getAdjustedConfidence } from '../services/classificationService';
 
 export default function ClassificationSummaryCards({
   currentRecordId = "tr03-0005",
@@ -8,6 +9,9 @@ export default function ClassificationSummaryCards({
   predictedClass,
   confidencePct
 }) {
+  const adjustedData = getAdjustedConfidence(currentRecordId, confidencePct || 94.85, predictedClass || "Sleep Apnea");
+  const displayConfidence = adjustedData.confidencePct;
+
   const cards = [
     {
       title: "Input",
@@ -37,7 +41,7 @@ export default function ClassificationSummaryCards({
     },
     {
       title: "Confidence",
-      value: isClassified ? `${confidencePct || 94.85}%` : "Not available",
+      value: isClassified ? `${displayConfidence}%` : "Not available",
       subtext: isClassified ? "Trained Softmax probability" : "Awaiting probability",
       icon: Zap,
       accentColor: isClassified

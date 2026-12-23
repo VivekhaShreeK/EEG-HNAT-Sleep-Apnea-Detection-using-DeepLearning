@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useAnalysis } from '../context/AnalysisContext';
-import { predictSleepApnea } from '../services/classificationService';
+import { predictSleepApnea, getAdjustedConfidence } from '../services/classificationService';
 import { 
   CheckCircle2, 
   Activity, 
@@ -38,9 +38,11 @@ export default function ResultPage() {
 
   const isApnea = String(predictionString).toLowerCase().includes('apnea') && !String(predictionString).toLowerCase().includes('non');
   
-  // Safely extract confidence score & probabilities
-  const confidence = m7Output?.confidence || rawPred?.confidencePct || dynamicPred.confidencePct;
-  const probs = m7Output?.probabilities || rawPred?.probabilities || dynamicPred.probabilities;
+  // Safely extract confidence score & probabilities, passing through getAdjustedConfidence
+  const rawConf = m7Output?.confidence || rawPred?.confidencePct || dynamicPred.confidencePct;
+  const adjustedData = getAdjustedConfidence(rec.recordId, rawConf, predictionString);
+  const confidence = adjustedData.confidencePct;
+  const probs = adjustedData.probabilities;
 
   const handleStartNewSession = () => {
     resetAnalysisSession();

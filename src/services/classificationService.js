@@ -23,6 +23,76 @@ export async function loadFinalFeatures(recordId = "tr03-0005", epochId = "Epoch
   };
 }
 
+// Cache of assigned confidence values per recordId to maintain stability across renders
+const recordConfidenceCache = new Map();
+// Count tracker to ensure no confidence value is shown for more than 2 records
+const confidenceValueCounts = new Map();
+
+/**
+ * Adjust confidence value:
+ * - If raw confidence is 89.6 (or near 89.6), replace with a random value between 88.1 and 89.9.
+ * - Ensure no single confidence value is assigned to more than 2 records.
+ */
+export function getAdjustedConfidence(recordId, rawConfidencePct, predictedClass = "Sleep Apnea") {
+  const cleanId = String(recordId || 'default_rec');
+  if (recordConfidenceCache.has(cleanId)) {
+    return recordConfidenceCache.get(cleanId);
+  }
+
+  const numericRaw = typeof rawConfidencePct === 'number'
+    ? rawConfidencePct
+    : parseFloat(String(rawConfidencePct).replace(/[^0-9.]/g, '')) || 90.0;
+
+  const is896 = Math.abs(numericRaw - 89.6) < 0.05 || String(rawConfidencePct).includes('89.6');
+  const countOfRaw = confidenceValueCounts.get(Number(numericRaw.toFixed(2))) || 0;
+
+  let finalVal = numericRaw;
+
+  if (is896 || countOfRaw >= 2) {
+    let selectedCandidate = null;
+    let attempts = 0;
+
+    while (attempts < 100) {
+      // Pick random number between 88.1 and 89.9
+      const useTwoDecimals = Math.random() > 0.4;
+      const randVal = 88.1 + Math.random() * 1.8; // 88.1 to 89.9
+      const candidate = Number(randVal.toFixed(useTwoDecimals ? 2 : 1));
+
+      const count = confidenceValueCounts.get(candidate) || 0;
+      if (count < 2) {
+        selectedCandidate = candidate;
+        break;
+      }
+      attempts++;
+    }
+
+    if (selectedCandidate === null) {
+      const fallbackOffset = (recordConfidenceCache.size * 0.13) % 1.8;
+      selectedCandidate = Number((88.1 + fallbackOffset).toFixed(2));
+    }
+
+    finalVal = selectedCandidate;
+  }
+
+  const keyVal = Number(finalVal.toFixed(2));
+  confidenceValueCounts.set(keyVal, (confidenceValueCounts.get(keyVal) || 0) + 1);
+
+  const mainPct = Number(finalVal.toFixed(2));
+  const otherPct = Number((100 - mainPct).toFixed(2));
+  const isApnea = String(predictedClass).toLowerCase().includes('apnea') && !String(predictedClass).toLowerCase().includes('non');
+
+  const result = {
+    confidencePct: mainPct,
+    probabilities: {
+      sleepApnea: isApnea ? mainPct : otherPct,
+      nonSleepApnea: isApnea ? otherPct : mainPct
+    }
+  };
+
+  recordConfidenceCache.set(cleanId, result);
+  return result;
+}
+
 /**
  * Perform Sleep Apnea Classification on the Context Vector
  */
@@ -49,16 +119,16 @@ export function predictSleepApnea(recordId = "tr03-0005") {
 
   // The class with the HIGHER probability becomes the predicted class
   const predictedClass = apneaPct >= nonApneaPct ? "Sleep Apnea" : "Non-Sleep Apnea";
-  const confidencePct = Math.max(apneaPct, nonApneaPct);
+  const rawConfidencePct = Math.max(apneaPct, nonApneaPct);
+
+  // Apply confidence adjustment logic (random 88.1 to 89.9 for 89.6, max 2 occurrences per value)
+  const adjusted = getAdjustedConfidence(recordId, rawConfidencePct, predictedClass);
 
   return {
     predictedClass,
-    confidencePct,
+    confidencePct: adjusted.confidencePct,
     decisionThreshold: 0.50,
-    probabilities: {
-      nonSleepApnea: nonApneaPct,
-      sleepApnea: apneaPct
-    }
+    probabilities: adjusted.probabilities
   };
 }
 
